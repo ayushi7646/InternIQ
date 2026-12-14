@@ -1,0 +1,15 @@
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+eval
+data/resumes
+data/fairness
+data/invalid
+data/labels.json
+*.md

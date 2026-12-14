@@ -1,0 +1,15 @@
+{
+  "title": "Data Analyst",
+  "description": "Turn business questions into SQL queries, analyse results statistically and present findings in dashboards for operations and finance stakeholders.",
+  "must_have": [
+    "SQL",
+    "Excel",
+    "Python",
+    "Statistics",
+    "Power BI"
+  ],
+  "nice_to_have": [
+    "Tableau",
+    "Pandas"
+  ]
+}

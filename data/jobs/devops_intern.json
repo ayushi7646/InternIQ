@@ -1,0 +1,16 @@
+{
+  "title": "DevOps Intern",
+  "description": "Automate build and deployment pipelines, run containerised services on Kubernetes in AWS and improve monitoring and alerting.",
+  "must_have": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "AWS"
+  ],
+  "nice_to_have": [
+    "Terraform",
+    "Prometheus",
+    "Grafana"
+  ]
+}

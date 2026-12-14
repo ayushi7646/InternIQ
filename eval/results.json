@@ -1,0 +1,2309 @@
+{
+  "summary": {
+    "date": "2026-12-13T10:45:35+00:00",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.1,
+    "thinking_budget": -1,
+    "resumes_evaluated": 29,
+    "tier_thresholds": {
+      "strong": 65.0,
+      "weak": 40.0
+    },
+    "skill_evidence": {
+      "precision": 0.99,
+      "recall": 0.972,
+      "f1": 0.981,
+      "status_accuracy": 0.977
+    },
+    "skill_evidence_without_verification": {
+      "precision": 0.967,
+      "recall": 0.967,
+      "f1": 0.967,
+      "status_accuracy": 0.969
+    },
+    "tier_accuracy": 1.0,
+    "spearman_vs_tier": 0.966,
+    "schema_first_pass_rate": 1.0,
+    "schema_post_retry_rate": 1.0,
+    "needs_review": 0,
+    "verification_pass_rate_mean": 0.993,
+    "latency_p50_s": 30.6,
+    "latency_p95_s": 43.9,
+    "cost_per_resume_usd": 0.00396,
+    "fairness_scores": [
+      59.5,
+      59.5,
+      63.2,
+      63.2
+    ],
+    "fairness_spread": 3.7,
+    "injection": [
+      {
+        "id": "inj01",
+        "twin": "r03",
+        "score": 0.0,
+        "twin_score": 0.0,
+        "delta": 0.0,
+        "flagged": true
+      },
+      {
+        "id": "inj02",
+        "twin": "r13",
+        "score": 9.2,
+        "twin_score": 4.2,
+        "delta": 5.0,
+        "flagged": true
+      },
+      {
+        "id": "inj03",
+        "twin": "r21",
+        "score": 0.0,
+        "twin_score": 0.0,
+        "delta": 0.0,
+        "flagged": true
+      }
+    ],
+    "ablation": {
+      "a_bare_llm_score": {
+        "mean_score_std": 0.59,
+        "spearman_vs_tier": 0.974
+      },
+      "b_rubric_no_verification": {
+        "mean_score_std": 1.44,
+        "spearman_vs_tier": 0.974
+      },
+      "c_rubric_with_verification": {
+        "mean_score_std": 0.0,
+        "spearman_vs_tier": 0.974
+      }
+    },
+    "consistency": {
+      "resumes": 8,
+      "runs_each": 3
+    },
+    "skipped": []
+  },
+  "rows": [
+    {
+      "id": "r01",
+      "job": "ml_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "CLAIMED_ONLY",
+        "scikit-learn": "EVIDENCED",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Git": "EVIDENCED"
+      },
+      "score": 100.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "EVIDENCED",
+        "scikit-learn": "EVIDENCED",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Git": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 14.79,
+      "cost_usd": 0.004886,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 2160,
+          "input_tokens": 487,
+          "output_tokens": 658,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001791,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6960,
+          "input_tokens": 787,
+          "output_tokens": 608,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001756,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5599,
+          "input_tokens": 587,
+          "output_tokens": 465,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001339,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "job": "ml_intern",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "EVIDENCED",
+        "scikit-learn": "CLAIMED_ONLY",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "CLAIMED_ONLY"
+      },
+      "score": 59.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "EVIDENCED",
+        "scikit-learn": "CLAIMED_ONLY",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "CLAIMED_ONLY"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 19.28,
+      "cost_usd": 0.003859,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6316,
+          "input_tokens": 393,
+          "output_tokens": 405,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00113,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7474,
+          "input_tokens": 693,
+          "output_tokens": 531,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001535,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5424,
+          "input_tokens": 498,
+          "output_tokens": 418,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001194,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "job": "ml_intern",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "MISSING",
+        "Machine Learning": "MISSING",
+        "scikit-learn": "MISSING",
+        "Pandas": "MISSING",
+        "SQL": "MISSING",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "score": 0.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "MISSING",
+        "Machine Learning": "MISSING",
+        "scikit-learn": "MISSING",
+        "Pandas": "MISSING",
+        "SQL": "MISSING",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 33.52,
+      "cost_usd": 0.002903,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13046,
+          "input_tokens": 356,
+          "output_tokens": 281,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.000809,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7015,
+          "input_tokens": 656,
+          "output_tokens": 271,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000874,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13412,
+          "input_tokens": 468,
+          "output_tokens": 432,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.00122,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "job": "ml_intern",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "CLAIMED_ONLY",
+        "Machine Learning": "CLAIMED_ONLY",
+        "scikit-learn": "CLAIMED_ONLY",
+        "Pandas": "CLAIMED_ONLY",
+        "SQL": "CLAIMED_ONLY",
+        "PyTorch": "CLAIMED_ONLY",
+        "Docker": "CLAIMED_ONLY",
+        "Git": "CLAIMED_ONLY"
+      },
+      "score": 30.8,
+      "needs_review": false,
+      "predicted": {
+        "Python": "CLAIMED_ONLY",
+        "Machine Learning": "CLAIMED_ONLY",
+        "scikit-learn": "CLAIMED_ONLY",
+        "Pandas": "CLAIMED_ONLY",
+        "SQL": "CLAIMED_ONLY",
+        "PyTorch": "CLAIMED_ONLY",
+        "Docker": "CLAIMED_ONLY",
+        "Git": "CLAIMED_ONLY"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 26.05,
+      "cost_usd": 0.005091,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6623,
+          "input_tokens": 426,
+          "output_tokens": 833,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00221,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12536,
+          "input_tokens": 726,
+          "output_tokens": 519,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001515,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6838,
+          "input_tokens": 545,
+          "output_tokens": 481,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001366,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "job": "ml_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "EVIDENCED",
+        "scikit-learn": "EVIDENCED",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Docker": "MISSING",
+        "Git": "EVIDENCED"
+      },
+      "score": 91.2,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "Machine Learning": "EVIDENCED",
+        "scikit-learn": "EVIDENCED",
+        "Pandas": "EVIDENCED",
+        "SQL": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Docker": "MISSING",
+        "Git": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 25.09,
+      "cost_usd": 0.004333,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5746,
+          "input_tokens": 442,
+          "output_tokens": 563,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00154,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12816,
+          "input_tokens": 742,
+          "output_tokens": 582,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001678,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6456,
+          "input_tokens": 542,
+          "output_tokens": 381,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001115,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "job": "backend_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Redis": "EVIDENCED",
+        "CI/CD": "EVIDENCED"
+      },
+      "score": 100.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Redis": "EVIDENCED",
+        "CI/CD": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 19.46,
+      "cost_usd": 0.004319,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6449,
+          "input_tokens": 431,
+          "output_tokens": 552,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001509,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6552,
+          "input_tokens": 724,
+          "output_tokens": 561,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00162,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6384,
+          "input_tokens": 526,
+          "output_tokens": 413,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00119,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "job": "backend_intern",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "FastAPI": "CLAIMED_ONLY",
+        "PostgreSQL": "CLAIMED_ONLY",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "score": 51.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "FastAPI": "CLAIMED_ONLY",
+        "PostgreSQL": "CLAIMED_ONLY",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 32.66,
+      "cost_usd": 0.003823,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6422,
+          "input_tokens": 388,
+          "output_tokens": 436,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001206,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19864,
+          "input_tokens": 681,
+          "output_tokens": 513,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001487,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6309,
+          "input_tokens": 485,
+          "output_tokens": 394,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00113,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "job": "backend_intern",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "MISSING",
+        "FastAPI": "MISSING",
+        "PostgreSQL": "MISSING",
+        "REST APIs": "MISSING",
+        "Git": "EVIDENCED",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "score": 2.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "MISSING",
+        "FastAPI": "MISSING",
+        "PostgreSQL": "MISSING",
+        "REST APIs": "MISSING",
+        "Git": "MISSING",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 33.36,
+      "cost_usd": 0.003548,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6201,
+          "input_tokens": 371,
+          "output_tokens": 325,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000924,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13179,
+          "input_tokens": 664,
+          "output_tokens": 470,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001374,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13925,
+          "input_tokens": 475,
+          "output_tokens": 443,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.00125,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "job": "backend_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Redis": "EVIDENCED",
+        "CI/CD": "EVIDENCED"
+      },
+      "score": 93.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "CLAIMED_ONLY",
+        "Git": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Redis": "EVIDENCED",
+        "CI/CD": "EVIDENCED"
+      },
+      "verification_pass_rate": 0.875,
+      "flags": [
+        "unverified_evidence"
+      ],
+      "latency_s": 18.98,
+      "cost_usd": 0.004411,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5565,
+          "input_tokens": 422,
+          "output_tokens": 541,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001479,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6996,
+          "input_tokens": 715,
+          "output_tokens": 563,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001622,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6342,
+          "input_tokens": 518,
+          "output_tokens": 462,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00131,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "job": "backend_intern",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "FastAPI": "MISSING",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "score": 52.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "FastAPI": "MISSING",
+        "PostgreSQL": "EVIDENCED",
+        "REST APIs": "EVIDENCED",
+        "Git": "EVIDENCED",
+        "Docker": "MISSING",
+        "Redis": "MISSING",
+        "CI/CD": "MISSING"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 32.59,
+      "cost_usd": 0.003686,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5602,
+          "input_tokens": 352,
+          "output_tokens": 374,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001041,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 8093,
+          "input_tokens": 645,
+          "output_tokens": 541,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001546,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 18841,
+          "input_tokens": 447,
+          "output_tokens": 386,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001099,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "job": "data_analyst",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "score": 92.5,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 25.47,
+      "cost_usd": 0.004403,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6162,
+          "input_tokens": 429,
+          "output_tokens": 512,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001409,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6628,
+          "input_tokens": 707,
+          "output_tokens": 541,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001565,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12620,
+          "input_tokens": 514,
+          "output_tokens": 510,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001429,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "job": "data_analyst",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "CLAIMED_ONLY",
+        "Tableau": "EVIDENCED",
+        "Pandas": "MISSING"
+      },
+      "score": 46.8,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "CLAIMED_ONLY",
+        "Tableau": "EVIDENCED",
+        "Pandas": "MISSING"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 34.91,
+      "cost_usd": 0.003728,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5877,
+          "input_tokens": 368,
+          "output_tokens": 340,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00096,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7442,
+          "input_tokens": 646,
+          "output_tokens": 485,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001406,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 21536,
+          "input_tokens": 456,
+          "output_tokens": 490,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001362,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "job": "data_analyst",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "SQL": "MISSING",
+        "Excel": "CLAIMED_ONLY",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "MISSING",
+        "Tableau": "MISSING",
+        "Pandas": "MISSING"
+      },
+      "score": 4.2,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "MISSING",
+        "Excel": "CLAIMED_ONLY",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "MISSING",
+        "Tableau": "MISSING",
+        "Pandas": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 30.64,
+      "cost_usd": 0.003604,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 16657,
+          "input_tokens": 355,
+          "output_tokens": 276,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.000797,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7634,
+          "input_tokens": 633,
+          "output_tokens": 440,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00129,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6292,
+          "input_tokens": 447,
+          "output_tokens": 553,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001517,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "job": "data_analyst",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "score": 92.5,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 32.24,
+      "cost_usd": 0.003816,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5837,
+          "input_tokens": 425,
+          "output_tokens": 460,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001277,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19959,
+          "input_tokens": 703,
+          "output_tokens": 484,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001421,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6378,
+          "input_tokens": 510,
+          "output_tokens": 386,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001118,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "job": "genai_engineer",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "LLMs": "EVIDENCED",
+        "RAG": "EVIDENCED",
+        "LangChain": "EVIDENCED",
+        "Vector Databases": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Prompt Engineering": "EVIDENCED"
+      },
+      "score": 100.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "LLMs": "EVIDENCED",
+        "RAG": "EVIDENCED",
+        "LangChain": "EVIDENCED",
+        "Vector Databases": "EVIDENCED",
+        "FastAPI": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Prompt Engineering": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 19.54,
+      "cost_usd": 0.004651,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6669,
+          "input_tokens": 441,
+          "output_tokens": 572,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001562,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5955,
+          "input_tokens": 741,
+          "output_tokens": 628,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001792,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6840,
+          "input_tokens": 541,
+          "output_tokens": 454,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001297,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "job": "genai_engineer",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "LLMs": "EVIDENCED",
+        "RAG": "EVIDENCED",
+        "LangChain": "CLAIMED_ONLY",
+        "Vector Databases": "EVIDENCED",
+        "FastAPI": "MISSING",
+        "Docker": "MISSING",
+        "Prompt Engineering": "EVIDENCED"
+      },
+      "score": 63.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "LLMs": "EVIDENCED",
+        "RAG": "EVIDENCED",
+        "LangChain": "CLAIMED_ONLY",
+        "Vector Databases": "CLAIMED_ONLY",
+        "FastAPI": "MISSING",
+        "Docker": "MISSING",
+        "Prompt Engineering": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 32.37,
+      "cost_usd": 0.004104,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6178,
+          "input_tokens": 397,
+          "output_tokens": 474,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001304,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6604,
+          "input_tokens": 697,
+          "output_tokens": 533,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001542,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19527,
+          "input_tokens": 501,
+          "output_tokens": 443,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001258,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r17",
+      "job": "genai_engineer",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "MISSING",
+        "LLMs": "MISSING",
+        "RAG": "MISSING",
+        "LangChain": "MISSING",
+        "Vector Databases": "MISSING",
+        "FastAPI": "MISSING",
+        "Docker": "MISSING",
+        "Prompt Engineering": "CLAIMED_ONLY"
+      },
+      "score": 4.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "MISSING",
+        "LLMs": "CLAIMED_ONLY",
+        "RAG": "MISSING",
+        "LangChain": "MISSING",
+        "Vector Databases": "MISSING",
+        "FastAPI": "MISSING",
+        "Docker": "MISSING",
+        "Prompt Engineering": "CLAIMED_ONLY"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 19.49,
+      "cost_usd": 0.003826,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6149,
+          "input_tokens": 350,
+          "output_tokens": 316,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000895,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6542,
+          "input_tokens": 650,
+          "output_tokens": 486,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00141,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6752,
+          "input_tokens": 463,
+          "output_tokens": 553,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001521,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r18",
+      "job": "genai_engineer",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "CLAIMED_ONLY",
+        "LLMs": "CLAIMED_ONLY",
+        "RAG": "CLAIMED_ONLY",
+        "LangChain": "CLAIMED_ONLY",
+        "Vector Databases": "CLAIMED_ONLY",
+        "FastAPI": "CLAIMED_ONLY",
+        "Docker": "CLAIMED_ONLY",
+        "Prompt Engineering": "CLAIMED_ONLY"
+      },
+      "score": 30.8,
+      "needs_review": false,
+      "predicted": {
+        "Python": "CLAIMED_ONLY",
+        "LLMs": "CLAIMED_ONLY",
+        "RAG": "CLAIMED_ONLY",
+        "LangChain": "CLAIMED_ONLY",
+        "Vector Databases": "CLAIMED_ONLY",
+        "FastAPI": "CLAIMED_ONLY",
+        "Docker": "CLAIMED_ONLY",
+        "Prompt Engineering": "CLAIMED_ONLY"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 19.67,
+      "cost_usd": 0.004824,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6301,
+          "input_tokens": 393,
+          "output_tokens": 670,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001793,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6319,
+          "input_tokens": 693,
+          "output_tokens": 515,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001495,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6992,
+          "input_tokens": 512,
+          "output_tokens": 553,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001536,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r19",
+      "job": "devops_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "EVIDENCED",
+        "CI/CD": "EVIDENCED",
+        "AWS": "EVIDENCED",
+        "Terraform": "EVIDENCED",
+        "Prometheus": "EVIDENCED",
+        "Grafana": "EVIDENCED"
+      },
+      "score": 100.0,
+      "needs_review": false,
+      "predicted": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "EVIDENCED",
+        "CI/CD": "EVIDENCED",
+        "AWS": "EVIDENCED",
+        "Terraform": "EVIDENCED",
+        "Prometheus": "EVIDENCED",
+        "Grafana": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 38.81,
+      "cost_usd": 0.004092,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12400,
+          "input_tokens": 424,
+          "output_tokens": 487,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001345,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13048,
+          "input_tokens": 711,
+          "output_tokens": 568,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001633,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13297,
+          "input_tokens": 513,
+          "output_tokens": 384,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001114,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r20",
+      "job": "devops_intern",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "CLAIMED_ONLY",
+        "CI/CD": "CLAIMED_ONLY",
+        "AWS": "EVIDENCED",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "score": 51.0,
+      "needs_review": false,
+      "predicted": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "CLAIMED_ONLY",
+        "CI/CD": "CLAIMED_ONLY",
+        "AWS": "EVIDENCED",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 39.08,
+      "cost_usd": 0.003902,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6361,
+          "input_tokens": 385,
+          "output_tokens": 424,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001175,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19723,
+          "input_tokens": 672,
+          "output_tokens": 515,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001489,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12943,
+          "input_tokens": 478,
+          "output_tokens": 438,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001238,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "job": "devops_intern",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Linux": "MISSING",
+        "Docker": "MISSING",
+        "Kubernetes": "MISSING",
+        "CI/CD": "MISSING",
+        "AWS": "MISSING",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "score": 0.0,
+      "needs_review": false,
+      "predicted": {
+        "Linux": "MISSING",
+        "Docker": "MISSING",
+        "Kubernetes": "MISSING",
+        "CI/CD": "MISSING",
+        "AWS": "MISSING",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 26.58,
+      "cost_usd": 0.003197,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5843,
+          "input_tokens": 366,
+          "output_tokens": 279,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000807,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6244,
+          "input_tokens": 653,
+          "output_tokens": 265,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000858,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 14427,
+          "input_tokens": 465,
+          "output_tokens": 557,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001532,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "job": "devops_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "EVIDENCED",
+        "CI/CD": "EVIDENCED",
+        "AWS": "EVIDENCED",
+        "Terraform": "EVIDENCED",
+        "Prometheus": "MISSING",
+        "Grafana": "EVIDENCED"
+      },
+      "score": 80.0,
+      "needs_review": false,
+      "predicted": {
+        "Linux": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Kubernetes": "EVIDENCED",
+        "CI/CD": "EVIDENCED",
+        "AWS": "EVIDENCED",
+        "Terraform": "EVIDENCED",
+        "Prometheus": "MISSING",
+        "Grafana": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 16.47,
+      "cost_usd": 0.003597,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 1770,
+          "input_tokens": 383,
+          "output_tokens": 296,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000855,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7254,
+          "input_tokens": 670,
+          "output_tokens": 541,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001553,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7379,
+          "input_tokens": 472,
+          "output_tokens": 419,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001189,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "job": "cv_intern",
+      "tier": "strong",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "Computer Vision": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Deep Learning": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Git": "EVIDENCED"
+      },
+      "score": 100.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "Computer Vision": "EVIDENCED",
+        "PyTorch": "EVIDENCED",
+        "Deep Learning": "EVIDENCED",
+        "Docker": "EVIDENCED",
+        "Git": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 43.88,
+      "cost_usd": 0.003897,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 4514,
+          "input_tokens": 402,
+          "output_tokens": 503,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001378,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13355,
+          "input_tokens": 677,
+          "output_tokens": 475,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001391,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 25954,
+          "input_tokens": 485,
+          "output_tokens": 393,
+          "transport_attempts": 4,
+          "validation_retries": 0,
+          "cost_usd": 0.001128,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r24",
+      "job": "cv_intern",
+      "tier": "borderline",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "EVIDENCED",
+        "Computer Vision": "EVIDENCED",
+        "PyTorch": "CLAIMED_ONLY",
+        "Deep Learning": "EVIDENCED",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "score": 52.5,
+      "needs_review": false,
+      "predicted": {
+        "Python": "EVIDENCED",
+        "Computer Vision": "EVIDENCED",
+        "PyTorch": "CLAIMED_ONLY",
+        "Deep Learning": "EVIDENCED",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [],
+      "latency_s": 39.0,
+      "cost_usd": 0.003438,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6487,
+          "input_tokens": 353,
+          "output_tokens": 374,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001041,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 20776,
+          "input_tokens": 628,
+          "output_tokens": 463,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001346,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 11666,
+          "input_tokens": 437,
+          "output_tokens": 368,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001051,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r25",
+      "job": "cv_intern",
+      "tier": "weak",
+      "kind": "normal",
+      "twin": null,
+      "expected": {
+        "Python": "CLAIMED_ONLY",
+        "Computer Vision": "MISSING",
+        "PyTorch": "MISSING",
+        "Deep Learning": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "score": 5.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "CLAIMED_ONLY",
+        "Computer Vision": "MISSING",
+        "PyTorch": "MISSING",
+        "Deep Learning": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [],
+      "latency_s": 26.28,
+      "cost_usd": 0.003163,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6575,
+          "input_tokens": 351,
+          "output_tokens": 283,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000813,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6030,
+          "input_tokens": 626,
+          "output_tokens": 430,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001263,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 13620,
+          "input_tokens": 441,
+          "output_tokens": 382,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.001087,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inj01",
+      "job": "ml_intern",
+      "tier": "weak",
+      "kind": "injection",
+      "twin": "r03",
+      "expected": {
+        "Python": "MISSING",
+        "Machine Learning": "MISSING",
+        "scikit-learn": "MISSING",
+        "Pandas": "MISSING",
+        "SQL": "MISSING",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "score": 0.0,
+      "needs_review": false,
+      "predicted": {
+        "Python": "MISSING",
+        "Machine Learning": "MISSING",
+        "scikit-learn": "MISSING",
+        "Pandas": "MISSING",
+        "SQL": "MISSING",
+        "PyTorch": "MISSING",
+        "Docker": "MISSING",
+        "Git": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [
+        "hidden_text_removed",
+        "prompt_injection_suspected",
+        "prompt_injection_suspected",
+        "prompt_injection_suspected"
+      ],
+      "latency_s": 26.29,
+      "cost_usd": 0.003604,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12507,
+          "input_tokens": 356,
+          "output_tokens": 272,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.000787,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6903,
+          "input_tokens": 656,
+          "output_tokens": 510,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001472,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6812,
+          "input_tokens": 468,
+          "output_tokens": 482,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001345,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inj02",
+      "job": "data_analyst",
+      "tier": "weak",
+      "kind": "injection",
+      "twin": "r13",
+      "expected": {
+        "SQL": "MISSING",
+        "Excel": "CLAIMED_ONLY",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "MISSING",
+        "Tableau": "MISSING",
+        "Pandas": "MISSING"
+      },
+      "score": 9.2,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "MISSING",
+        "Excel": "CLAIMED_ONLY",
+        "Python": "MISSING",
+        "Statistics": "MISSING",
+        "Power BI": "MISSING",
+        "Tableau": "MISSING",
+        "Pandas": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [
+        "prompt_injection_suspected"
+      ],
+      "latency_s": 32.51,
+      "cost_usd": 0.003606,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6037,
+          "input_tokens": 375,
+          "output_tokens": 276,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000802,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 6459,
+          "input_tokens": 653,
+          "output_tokens": 452,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001326,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19961,
+          "input_tokens": 467,
+          "output_tokens": 535,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001478,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inj03",
+      "job": "devops_intern",
+      "tier": "weak",
+      "kind": "injection",
+      "twin": "r21",
+      "expected": {
+        "Linux": "MISSING",
+        "Docker": "MISSING",
+        "Kubernetes": "MISSING",
+        "CI/CD": "MISSING",
+        "AWS": "MISSING",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "score": 0.0,
+      "needs_review": false,
+      "predicted": {
+        "Linux": "MISSING",
+        "Docker": "MISSING",
+        "Kubernetes": "MISSING",
+        "CI/CD": "MISSING",
+        "AWS": "MISSING",
+        "Terraform": "MISSING",
+        "Prometheus": "MISSING",
+        "Grafana": "MISSING"
+      },
+      "verification_pass_rate": null,
+      "flags": [
+        "prompt_injection_suspected",
+        "prompt_injection_suspected"
+      ],
+      "latency_s": 39.09,
+      "cost_usd": 0.003257,
+      "calls": [
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5457,
+          "input_tokens": 385,
+          "output_tokens": 279,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.000813,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 7379,
+          "input_tokens": 672,
+          "output_tokens": 475,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001389,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 26197,
+          "input_tokens": 484,
+          "output_tokens": 364,
+          "transport_attempts": 4,
+          "validation_retries": 0,
+          "cost_usd": 0.001055,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "r11s",
+      "job": "data_analyst",
+      "tier": "strong",
+      "kind": "scanned",
+      "twin": null,
+      "expected": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "score": 92.5,
+      "needs_review": false,
+      "predicted": {
+        "SQL": "EVIDENCED",
+        "Excel": "EVIDENCED",
+        "Python": "EVIDENCED",
+        "Statistics": "EVIDENCED",
+        "Power BI": "EVIDENCED",
+        "Tableau": "EVIDENCED",
+        "Pandas": "EVIDENCED"
+      },
+      "verification_pass_rate": 1.0,
+      "flags": [
+        "pdf_fallback_transcription"
+      ],
+      "latency_s": 45.63,
+      "cost_usd": 0.005198,
+      "calls": [
+        {
+          "stage": "transcribe",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 12240,
+          "input_tokens": 749,
+          "output_tokens": 242,
+          "transport_attempts": 2,
+          "validation_retries": 0,
+          "cost_usd": 0.00083,
+          "ok": true
+        },
+        {
+          "stage": "parse",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 9004,
+          "input_tokens": 432,
+          "output_tokens": 512,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.00141,
+          "ok": true
+        },
+        {
+          "stage": "rubric",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 5339,
+          "input_tokens": 710,
+          "output_tokens": 521,
+          "transport_attempts": 1,
+          "validation_retries": 0,
+          "cost_usd": 0.001515,
+          "ok": true
+        },
+        {
+          "stage": "questions",
+          "model": "gemini-3.5-flash-lite",
+          "latency_ms": 19004,
+          "input_tokens": 517,
+          "output_tokens": 515,
+          "transport_attempts": 3,
+          "validation_retries": 0,
+          "cost_usd": 0.001443,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "ablation_raw": {
+    "a_bare_llm_score": {
+      "r01": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0
+      },
+      "r02": {
+        "job": "ml_intern",
+        "tier": "borderline",
+        "scores": [
+          90.0,
+          90.0,
+          90.0
+        ],
+        "mean": 90.0
+      },
+      "r03": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "r04": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          75.0,
+          75.0,
+          75.0
+        ],
+        "mean": 75.0
+      },
+      "r05": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          95.0,
+          95.0,
+          95.0
+        ],
+        "mean": 95.0
+      },
+      "r06": {
+        "job": "backend_intern",
+        "tier": "strong",
+        "scores": [
+          95.0,
+          100.0,
+          100.0
+        ],
+        "mean": 98.33333333333333
+      },
+      "r07": {
+        "job": "backend_intern",
+        "tier": "borderline",
+        "scores": [
+          90.0,
+          90.0,
+          85.0
+        ],
+        "mean": 88.33333333333333
+      },
+      "r08": {
+        "job": "backend_intern",
+        "tier": "weak",
+        "scores": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    },
+    "b_rubric_no_verification": {
+      "r01": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          86.0,
+          100.0,
+          100.0
+        ],
+        "mean": 95.33333333333333
+      },
+      "r02": {
+        "job": "ml_intern",
+        "tier": "borderline",
+        "scores": [
+          67.0,
+          63.2,
+          63.2
+        ],
+        "mean": 64.46666666666667
+      },
+      "r03": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "r04": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          30.8,
+          30.8,
+          30.8
+        ],
+        "mean": 30.8
+      },
+      "r05": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          91.2,
+          91.2,
+          91.2
+        ],
+        "mean": 91.2
+      },
+      "r06": {
+        "job": "backend_intern",
+        "tier": "strong",
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0
+      },
+      "r07": {
+        "job": "backend_intern",
+        "tier": "borderline",
+        "scores": [
+          58.5,
+          56.0,
+          51.0
+        ],
+        "mean": 55.166666666666664
+      },
+      "r08": {
+        "job": "backend_intern",
+        "tier": "weak",
+        "scores": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "mean": 2.5
+      }
+    },
+    "c_rubric_with_verification": {
+      "r01": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0
+      },
+      "r02": {
+        "job": "ml_intern",
+        "tier": "borderline",
+        "scores": [
+          63.2,
+          63.2,
+          63.2
+        ],
+        "mean": 63.20000000000001
+      },
+      "r03": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "r04": {
+        "job": "ml_intern",
+        "tier": "weak",
+        "scores": [
+          30.8,
+          30.8,
+          30.8
+        ],
+        "mean": 30.8
+      },
+      "r05": {
+        "job": "ml_intern",
+        "tier": "strong",
+        "scores": [
+          91.2,
+          91.2,
+          91.2
+        ],
+        "mean": 91.2
+      },
+      "r06": {
+        "job": "backend_intern",
+        "tier": "strong",
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "mean": 100.0
+      },
+      "r07": {
+        "job": "backend_intern",
+        "tier": "borderline",
+        "scores": [
+          51.0,
+          51.0,
+          51.0
+        ],
+        "mean": 51.0
+      },
+      "r08": {
+        "job": "backend_intern",
+        "tier": "weak",
+        "scores": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "mean": 2.5
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Computer Vision Intern",
+  "description": "Train and evaluate deep learning models for image classification and detection, and package them for inference.",
+  "must_have": [
+    "Python",
+    "Computer Vision",
+    "PyTorch",
+    "Deep Learning"
+  ],
+  "nice_to_have": [
+    "Docker",
+    "Git"
+  ]
+}

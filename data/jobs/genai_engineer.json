@@ -1,0 +1,16 @@
+{
+  "title": "GenAI Engineer (Fresher)",
+  "description": "Build LLM-powered features: retrieval-augmented generation over internal documents, prompt design, evaluation and serving behind Python APIs.",
+  "must_have": [
+    "Python",
+    "LLMs",
+    "RAG",
+    "LangChain",
+    "Vector Databases"
+  ],
+  "nice_to_have": [
+    "FastAPI",
+    "Docker",
+    "Prompt Engineering"
+  ]
+}

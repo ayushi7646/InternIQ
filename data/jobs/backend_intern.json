@@ -1,0 +1,16 @@
+{
+  "title": "Backend Engineer Intern",
+  "description": "Design and build REST APIs in Python, model data in PostgreSQL and keep services reliable with tests, code review and containerised deployments.",
+  "must_have": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "REST APIs",
+    "Git"
+  ],
+  "nice_to_have": [
+    "Docker",
+    "Redis",
+    "CI/CD"
+  ]
+}

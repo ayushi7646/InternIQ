@@ -1,0 +1,16 @@
+{
+  "title": "Machine Learning Engineer Intern",
+  "description": "Build and evaluate ML models on tabular product data, write clean Python, query data with SQL and ship reproducible experiments with the data science team.",
+  "must_have": [
+    "Python",
+    "Machine Learning",
+    "scikit-learn",
+    "Pandas",
+    "SQL"
+  ],
+  "nice_to_have": [
+    "PyTorch",
+    "Docker",
+    "Git"
+  ]
+}

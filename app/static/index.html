@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternIQ</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --paper: #EEF1F6;
+  --panel: #FFFFFF;
+  --ink: #1B2A41;
+  --ink-soft: #5B6B82;
+  --line: #D5DCE7;
+  --action: #3F3DBC;
+  --action-ink: #FFFFFF;
+  --mark: #FFE873;
+  --ok: #2E7D5B;
+  --warn: #B7791F;
+  --bad: #B23A48;
+  --c-must: #3F3DBC;
+  --c-nice: #8C8AE6;
+  --c-exp: #2A8C82;
+  --c-proj: #7CC4BA;
+  --c-edu: #9AA5B8;
+  --display: "Bahnschrift", "DIN Alternate", "Arial Narrow", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --quote: Georgia, "Times New Roman", serif;
+  --r-small: 4px;
+  --r-panel: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; margin: 0; line-height: 1.15; }
+.hidden { display: none !important; }
+.muted { color: var(--ink-soft); }
+
+/* ---------- buttons & fields ---------- */
+.btn { border: 1px solid var(--action); background: var(--action); color: var(--action-ink); border-radius: var(--r-small);
+  padding: .5rem .9rem; cursor: pointer; font-weight: 600; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.quiet { background: transparent; color: var(--action); }
+.btn.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+label.field { display: grid; gap: .3rem; font-size: .9rem; color: var(--ink-soft); }
+label.field input, label.field textarea, label.field select { border: 1px solid var(--line); border-radius: var(--r-small);
+  padding: .55rem .65rem; background: var(--panel); color: var(--ink); }
+textarea { resize: vertical; min-height: 6rem; }
+
+/* ---------- login ---------- */
+#login { min-height: 100%; display: grid; grid-template-columns: minmax(320px, 440px) 1fr; }
+#login .form-side { background: var(--panel); padding: 4rem 3rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+#login .brand { font-family: var(--display); font-size: 2.6rem; font-weight: 700; }
+#login form { display: grid; gap: 1rem; }
+#login .demo { font-size: .85rem; }
+#login .demo button { background: none; border: 0; padding: 0; color: var(--action); cursor: pointer; text-decoration: underline; }
+#login .preview { padding: 4rem; display: flex; align-items: center; }
+#login .preview-inner { max-width: 520px; }
+#login .preview h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+#login .preview p { max-width: 46ch; }
+@media (max-width: 760px) { #login { grid-template-columns: 1fr; } #login .preview { display: none; } }
+
+/* ---------- app shell ---------- */
+#app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+header.top { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.25rem; background: var(--ink); color: #fff; }
+header.top .brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; }
+header.top .who { margin-left: auto; font-size: .9rem; opacity: .85; }
+header.top .btn.quiet { color: #fff; border-color: rgba(255,255,255,.5); }
+.shell { display: grid; grid-template-columns: 260px 1fr; min-height: 0; }
+aside.jobs { border-right: 1px solid var(--line); padding: 1rem; overflow: auto; display: flex; flex-direction: column; gap: .75rem; }
+aside.jobs h2 { font-size: 1rem; color: var(--ink-soft); font-weight: 600; }
+aside.jobs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+aside.jobs li button { width: 100%; text-align: left; background: none; border: 0; padding: .55rem .6rem; border-radius: var(--r-small);
+  cursor: pointer; color: var(--ink); }
+aside.jobs li button:hover { background: rgba(63,61,188,.07); }
+aside.jobs li button[aria-current="true"] { background: var(--panel); box-shadow: inset 3px 0 0 var(--action); font-weight: 600; }
+main.desk { overflow: auto; padding: 1.5rem 2rem 3rem; min-width: 0; }
+.empty { max-width: 46ch; padding: 3rem 0; }
+.empty h2 { font-size: 1.6rem; margin-bottom: .5rem; }
+@media (max-width: 860px) { main.desk { padding: 1rem; } .score-cell { width: auto; } .bar-wrap { width: 120px; }
+  .shell { grid-template-columns: 1fr; } aside.jobs { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; } }
+
+/* ---------- job header ---------- */
+.job-head { display: flex; gap: 1.5rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.job-head h1 { font-size: 2rem; }
+.job-head p { max-width: 70ch; margin: .4rem 0 0; }
+.skills { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: .1rem .6rem; font-size: .85rem; }
+.chip.must { border-color: var(--c-must); color: var(--c-must); font-weight: 600; }
+.job-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ---------- upload ---------- */
+.drop { margin: 1.5rem 0; border: 2px dashed var(--line); border-radius: var(--r-panel); background: var(--panel);
+  padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.drop.over { border-color: var(--action); background: #F5F5FF; }
+.drop strong { font-family: var(--display); font-size: 1.1rem; }
+.upload-results { list-style: none; margin: .25rem 0 0; padding: 0; font-size: .9rem; }
+.upload-results .err { color: var(--bad); }
+
+/* ---------- shortlist ---------- */
+.list-tools { display: flex; align-items: end; gap: 1rem; margin-bottom: .75rem; flex-wrap: wrap; }
+.list-tools h2 { font-size: 1.3rem; margin-right: auto; }
+.list-tools label.field { grid-auto-flow: column; align-items: center; }
+.list-tools input[type=number] { width: 5.5rem; }
+.table-wrap { overflow-x: auto; border-radius: var(--r-panel); }
+table.shortlist { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--panel); border-radius: var(--r-panel); overflow: hidden; }
+.shortlist th { text-align: left; font-size: .82rem; color: var(--ink-soft); font-weight: 600; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+.shortlist td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.shortlist tbody tr { cursor: pointer; }
+.shortlist tbody tr:hover { background: #F7F8FC; }
+.shortlist tbody tr[aria-selected="true"] { background: #F0F0FF; }
+.rank { font-family: var(--display); color: var(--ink-soft); width: 2.5rem; }
+.cand-name { font-weight: 600; }
+.cand-file { font-size: .82rem; color: var(--ink-soft); }
+.score-cell { width: 280px; }
+.score-num { font-family: var(--display); font-size: 1.5rem; font-weight: 700; display: inline-block; width: 4rem; }
+.bar { display: flex; height: 10px; background: #E8ECF3; border-radius: 2px; overflow: hidden; }
+.bar span { display: block; height: 100%; }
+.bar-wrap { display: inline-block; vertical-align: middle; width: 190px; }
+.status { font-size: .82rem; font-weight: 600; }
+.status.done { color: var(--ok); }
+.status.work { color: var(--action); }
+.status.review { color: var(--warn); }
+.status.fail { color: var(--bad); }
+.status.work::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .35rem; border-radius: 50%;
+  background: var(--action); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .status.work::before { animation: none; } .drawer { transition: none !important; } }
+.miss { font-size: .85rem; color: var(--bad); }
+.flagdot { color: var(--warn); font-weight: 700; }
+
+/* ---------- drawer ---------- */
+.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(620px, 100%); background: var(--panel);
+  transform: translateX(100%); transition: transform .22s ease-out, visibility .22s;
+  display: flex; flex-direction: column; z-index: 20; visibility: hidden; }
+.drawer.open { transform: none; visibility: visible; box-shadow: -12px 0 40px rgba(27,42,65,.18); }
+.drawer-head { padding: 1.25rem 1.5rem 1rem; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; align-items: flex-start; }
+.drawer-head h2 { font-size: 1.6rem; }
+.drawer-head .close { margin-left: auto; }
+.drawer-body { overflow: auto; padding: 1.25rem 1.5rem 2rem; display: grid; gap: 1.75rem; }
+.drawer-body h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+.big-score { display: flex; align-items: baseline; gap: .75rem; }
+.big-score .n { font-family: var(--display); font-size: 3.6rem; font-weight: 700; line-height: 1; }
+.big-score .of { color: var(--ink-soft); }
+.drawer .bar { height: 16px; margin-top: .75rem; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .3rem 1.5rem; margin-top: .75rem; font-size: .88rem; }
+.legend span { display: flex; align-items: center; }
+.legend em { margin-left: auto; font-style: normal; font-family: var(--display); color: var(--ink-soft); }
+.legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; }
+.skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.skill-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: .75rem; }
+.badge { font-size: .78rem; font-weight: 700; border-radius: var(--r-small); padding: .1rem .45rem; justify-self: start; align-self: start; }
+.badge.EVIDENCED { color: var(--ok); background: #E4F2EB; }
+.badge.CLAIMED_ONLY { color: var(--warn); background: #FBF0DD; }
+.badge.MISSING { color: var(--bad); background: #F8E3E6; }
+.skill-name { font-weight: 600; }
+blockquote.evidence { margin: .25rem 0 0; font-family: var(--quote); font-style: italic; line-height: 1.6; }
+blockquote.evidence mark { background: linear-gradient(transparent 35%, var(--mark) 35%, var(--mark) 90%, transparent 90%); color: inherit; padding: 0 .1em; }
+.dims { display: grid; gap: .9rem; }
+.dim-top { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.dots { display: inline-flex; gap: 3px; }
+.dots b { width: 14px; height: 6px; border-radius: 1px; background: #E1E6EF; }
+.dots b.on { background: var(--c-exp); }
+.flags { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.flags li { border-left: 3px solid var(--warn); padding: .2rem .7rem; background: #FDF7EC; font-size: .92rem; }
+.flags li.serious { border-color: var(--bad); background: #FBEEF0; }
+ol.questions { margin: 0; padding-left: 1.3rem; display: grid; gap: .8rem; }
+ol.questions .why { font-size: .85rem; color: var(--ink-soft); }
+.meta { font-size: .85rem; color: var(--ink-soft); display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; }
+.drawer-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.feedback { display: grid; gap: .6rem; }
+.scrim { position: fixed; inset: 0; background: rgba(27,42,65,.25); z-index: 15; }
+
+/* ---------- dialogs & toast ---------- */
+dialog { border: 0; border-radius: var(--r-panel); padding: 0; width: min(560px, calc(100% - 2rem)); color: var(--ink); }
+dialog::backdrop { background: rgba(27,42,65,.4); }
+dialog form { padding: 1.5rem; display: grid; gap: 1rem; }
+dialog h2 { font-size: 1.4rem; }
+dialog .row { display: flex; gap: .5rem; justify-content: flex-end; }
+dialog .hint { font-size: .85rem; color: var(--ink-soft); margin: -.5rem 0 0; }
+#toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff;
+  padding: .7rem 1.1rem; border-radius: var(--r-small); z-index: 50; max-width: min(90vw, 640px); }
+#toast.error { background: var(--bad); }
+</style>
+</head>
+<body>
+
+<!-- ================= login ================= -->
+<section id="login" class="hidden" aria-label="Sign in">
+  <div class="form-side">
+    <div class="brand">InternIQ</div>
+    <form id="login-form">
+      <label class="field">Email<input name="email" type="email" autocomplete="username" required></label>
+      <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Sign in</button>
+      <p id="login-error" class="hidden" role="alert" style="color:var(--bad);margin:0"></p>
+    </form>
+    <p class="demo muted">Demo accounts use the password you seeded (default <code>demo-password-123</code>):
+      <button type="button" data-demo="recruiter@example.com">recruiter</button>,
+      <button type="button" data-demo="manager@example.com">hiring manager</button>,
+      <button type="button" data-demo="admin@example.com">admin</button>.</p>
+  </div>
+  <div class="preview">
+    <div class="preview-inner">
+      <h2>See who fits the role and why.</h2>
+      <p class="muted">Upload a stack of PDF resumes against a job. Each candidate gets a score built from a rubric,
+        every matched skill comes with the exact line from the resume that proves it, and you get interview
+        questions aimed at what the resume doesn't show.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= app ================= -->
+<div id="app" class="hidden">
+  <header class="top">
+    <span class="brand">InternIQ</span>
+    <span class="who" id="who"></span>
+    <button class="btn quiet" id="team-btn" type="button">Team</button>
+    <button class="btn quiet" id="logout-btn" type="button">Sign out</button>
+  </header>
+  <div class="shell">
+    <aside class="jobs" aria-label="Jobs">
+      <h2>Jobs</h2>
+      <ul id="job-list"></ul>
+      <button class="btn quiet" id="new-job-btn" type="button">New job</button>
+    </aside>
+    <main class="desk" id="desk">
+      <div class="empty" id="no-job">
+        <h2>Pick a job to see its shortlist</h2>
+        <p class="muted">Choose a job on the left, or create one and upload resumes to it.</p>
+      </div>
+      <div id="job-view" class="hidden">
+        <div class="job-head">
+          <div>
+            <h1 id="job-title"></h1>
+            <p id="job-desc" class="muted"></p>
+            <div class="skills" id="job-skills"></div>
+          </div>
+          <div class="job-actions">
+            <button class="btn quiet" id="assign-btn" type="button">Give a hiring manager access</button>
+          </div>
+        </div>
+
+        <div class="drop" id="drop">
+          <div>
+            <strong>Add resumes</strong>
+            <div class="muted">Drop PDFs here or choose files. Up to 20 at a time, 5 MB each.</div>
+            <ul class="upload-results" id="upload-results"></ul>
+          </div>
+          <label class="btn" style="margin-left:auto">Choose PDFs
+            <input id="file-input" type="file" accept="application/pdf,.pdf" multiple class="hidden"></label>
+        </div>
+
+        <div class="list-tools">
+          <h2 id="list-title">Shortlist</h2>
+          <label class="field">Minimum score <input id="min-score" type="number" min="0" max="100" step="5" placeholder="0"></label>
+          <label class="field">Status
+            <select id="status-filter">
+              <option value="">All</option><option value="COMPLETED">Screened</option><option value="QUEUED">Waiting</option>
+              <option value="PROCESSING">Screening</option><option value="NEEDS_REVIEW">Needs review</option>
+              <option value="FAILED">Failed</option><option value="DEAD">Gave up</option>
+            </select></label>
+        </div>
+        <div class="table-wrap"><table class="shortlist">
+          <thead><tr><th>#</th><th>Candidate</th><th>Score and where it comes from</th><th>Status</th><th>Missing must-haves</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <p class="muted hidden" id="no-rows">No candidates yet. Add resumes above and they'll appear here as they're screened.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ================= detail drawer ================= -->
+<div class="scrim hidden" id="scrim"></div>
+<section class="drawer" id="drawer" aria-label="Candidate detail" aria-hidden="true">
+  <div class="drawer-head">
+    <div><h2 id="d-name"></h2><div class="muted" id="d-sub"></div></div>
+    <button class="btn quiet close" id="d-close" type="button">Close</button>
+  </div>
+  <div class="drawer-body" id="d-body"></div>
+</section>
+
+<!-- ================= dialogs ================= -->
+<dialog id="job-dialog">
+  <form method="dialog" id="job-form">
+    <h2>New job</h2>
+    <label class="field">Title<input name="title" required minlength="3" maxlength="200"></label>
+    <label class="field">Description<textarea name="description" required minlength="20" maxlength="8000"></textarea></label>
+    <label class="field">Must-have skills<input name="must_have" required placeholder="Python, SQL, FastAPI"></label>
+    <p class="hint">Separate skills with commas. Common spellings are merged, so sklearn and scikit-learn count as one.</p>
+    <label class="field">Nice-to-have skills<input name="nice_to_have" placeholder="Docker, Git"></label>
+    <div class="row"><button class="btn quiet" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Create job</button></div>
+  </form>
+</dialog>
+
+<dialog id="assign-dialog">
+  <form method="dialog" id="assign-form">
+    <h2>Give a hiring manager access</h2>
+    <p class="hint" style="margin:0">They'll see this job's shortlist and can say whether they agree with each score.</p>
+    <label class="field">Hiring manager<select name="user_id" id="assign-select" required></select></label>
+    <div class="row"><button class="btn quiet" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Give access</button></div>
+  </form>
+</dialog>
+
+<dialog id="team-dialog">
+  <form method="dialog" id="team-form">
+    <h2>Add a teammate</h2>
+    <label class="field">Email<input name="email" type="email" required></label>
+    <label class="field">Temporary password<input name="password" type="text" minlength="10" required></label>
+    <p class="hint">At least 10 characters. Share it with them privately.</p>
+    <label class="field">Role
+      <select name="role"><option value="RECRUITER">Recruiter</option><option value="HIRING_MANAGER">Hiring manager</option>
+        <option value="ADMIN">Admin</option></select></label>
+    <div class="row"><button class="btn quiet" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Add teammate</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------------- tiny helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "style") node.setAttribute("style", v);
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+let toastTimer;
+function toast(message, isError = false) {
+  const t = $("toast");
+  t.textContent = message;
+  t.className = isError ? "error" : "";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), isError ? 7000 : 3500);
+}
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } },
+  clear() { try { sessionStorage.clear(); } catch { /* ignore */ } },
+};
+
+/* ---------------- auth + API ---------------- */
+const auth = { access: store.get("access"), refresh: store.get("refresh"), claims: null };
+function decodeClaims(token) {
+  try { return JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); } catch { return null; }
+}
+function setTokens(access, refresh) {
+  auth.access = access; auth.refresh = refresh; auth.claims = decodeClaims(access);
+  store.set("access", access); store.set("refresh", refresh);
+}
+class ApiError extends Error { constructor(message, status) { super(message); this.status = status; } }
+
+async function refreshTokens() {
+  if (!auth.refresh) return false;
+  const r = await fetch("/auth/refresh", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ refresh_token: auth.refresh }) });
+  if (!r.ok) return false;
+  const body = await r.json();
+  setTokens(body.access_token, body.refresh_token);
+  return true;
+}
+let refreshing = null;
+async function api(path, { method = "GET", json, form } = {}, retried = false) {
+  const headers = {};
+  if (auth.access) headers.Authorization = "Bearer " + auth.access;
+  let body;
+  if (json !== undefined) { headers["content-type"] = "application/json"; body = JSON.stringify(json); }
+  if (form) body = form;
+  const r = await fetch(path, { method, headers, body });
+  if (r.status === 401 && !retried && auth.refresh) {
+    refreshing = refreshing || refreshTokens().finally(() => { refreshing = null; });
+    if (await refreshing) return api(path, { method, json, form }, true);
+    signOut("Your session expired. Sign in again.");
+    throw new ApiError("Session expired", 401);
+  }
+  if (r.status === 204) return null;
+  const text = await r.text();
+  const data = text ? JSON.parse(text) : null;
+  if (!r.ok) {
+    const err = data && data.error;
+    let message = err ? err.message : "Request failed (" + r.status + ")";
+    if (err && err.details) message += ": " + err.details.map((d) => d.loc.slice(-1)[0] + " " + d.msg).join("; ");
+    if (r.status === 429) message = "Too many attempts. Try again in " + (r.headers.get("Retry-After") || "a few") + " seconds.";
+    throw new ApiError(message, r.status);
+  }
+  return data;
+}
+const role = () => (auth.claims ? auth.claims.role : null);
+const isStaff = () => role() === "ADMIN" || role() === "RECRUITER";
+const canReview = () => role() === "ADMIN" || role() === "HIRING_MANAGER";
+
+/* ---------------- state ---------------- */
+const state = { jobs: [], job: null, items: [], selected: null, poll: null };
+const PENDING = new Set(["QUEUED", "PROCESSING"]);
+const STATUS_TEXT = { QUEUED: "Waiting", PROCESSING: "Screening", COMPLETED: "Screened", NEEDS_REVIEW: "Needs review",
+  FAILED: "Failed", DEAD: "Gave up after retries" };
+const STATUS_CLASS = { QUEUED: "work", PROCESSING: "work", COMPLETED: "done", NEEDS_REVIEW: "review", FAILED: "fail", DEAD: "fail" };
+const PARTS = [
+  ["must_have", "Must-have skills", "--c-must"], ["nice_to_have", "Nice-to-have skills", "--c-nice"],
+  ["experience", "Experience", "--c-exp"], ["projects", "Projects", "--c-proj"], ["education", "Education", "--c-edu"],
+];
+const ROLE_TEXT = { ADMIN: "Admin", RECRUITER: "Recruiter", HIRING_MANAGER: "Hiring manager" };
+
+/* ---------------- login / logout ---------------- */
+function showLogin(message) {
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  const e = $("login-error");
+  if (message) { e.textContent = message; e.classList.remove("hidden"); } else e.classList.add("hidden");
+  $("login-form").email.focus();
+}
+function signOut(message) {
+  if (auth.refresh) fetch("/auth/logout", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ refresh_token: auth.refresh }) }).catch(() => {});
+  stopPolling();
+  auth.access = auth.refresh = auth.claims = null;
+  store.clear();
+  closeDrawer();
+  showLogin(message);
+}
+$("login-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target;
+  const button = f.querySelector("button");
+  button.disabled = true;
+  try {
+    const body = await api("/auth/login", { method: "POST", json: { email: f.email.value.trim(), password: f.password.value } });
+    setTokens(body.access_token, body.refresh_token);
+    f.password.value = "";
+    await startApp();
+  } catch (e) { showLogin(e.message); }
+  finally { button.disabled = false; }
+});
+document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => {
+  const f = $("login-form");
+  f.email.value = b.dataset.demo;
+  f.password.value = "demo-password-123";
+  f.password.focus();
+}));
+$("logout-btn").addEventListener("click", () => signOut());
+
+/* ---------------- jobs ---------------- */
+async function startApp() {
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("who").textContent = ROLE_TEXT[role()] || "";
+  $("new-job-btn").classList.toggle("hidden", !isStaff());
+  $("team-btn").classList.toggle("hidden", role() !== "ADMIN");
+  $("assign-btn").classList.toggle("hidden", !isStaff());
+  $("drop").classList.toggle("hidden", !isStaff());
+  await loadJobs();
+  const remembered = store.get("job");
+  const first = state.jobs.find((j) => j.id === remembered) || null;
+  if (first) selectJob(first.id);
+}
+async function loadJobs() {
+  state.jobs = await api("/jobs");
+  renderJobs();
+}
+function renderJobs() {
+  const list = $("job-list");
+  list.replaceChildren(...state.jobs.map((j) => el("li", {},
+    el("button", { type: "button", "aria-current": state.job && state.job.id === j.id ? "true" : "false",
+      onclick: () => selectJob(j.id) }, j.title))));
+  if (!state.jobs.length) {
+    list.replaceChildren(el("li", { class: "muted", style: "padding:.4rem .6rem" },
+      isStaff() ? "No jobs yet." : "No jobs have been shared with you yet."));
+  }
+}
+async function selectJob(id) {
+  stopPolling();
+  closeDrawer();
+  state.job = state.jobs.find((j) => j.id === id);
+  store.set("job", id);
+  renderJobs();
+  $("no-job").classList.add("hidden");
+  $("job-view").classList.remove("hidden");
+  $("job-title").textContent = state.job.title;
+  $("job-desc").textContent = state.job.description;
+  $("job-skills").replaceChildren(
+    ...state.job.must_have.map((s) => el("span", { class: "chip must", title: "Must-have" }, s)),
+    ...state.job.nice_to_have.map((s) => el("span", { class: "chip", title: "Nice-to-have" }, s)));
+  $("upload-results").replaceChildren();
+  await loadCandidates();
+}
+
+/* ---------------- shortlist ---------------- */
+function stopPolling() { if (state.poll) { clearTimeout(state.poll); state.poll = null; } }
+async function loadCandidates() {
+  if (!state.job) return;
+  const jobId = state.job.id;
+  const params = new URLSearchParams({ limit: "100" });
+  const min = $("min-score").value;
+  const status = $("status-filter").value;
+  if (min !== "") params.set("min_score", min);
+  if (status) params.set("status", status);
+  try {
+    const data = await api("/jobs/" + jobId + "/candidates?" + params);
+    if (!state.job || state.job.id !== jobId) return;
+    state.items = data.items;
+    renderRows(data.total);
+    stopPolling();
+    if (state.items.some((i) => PENDING.has(i.status))) state.poll = setTimeout(loadCandidates, 2500);
+    if (state.selected && state.items.some((i) => i.screening_id === state.selected && !PENDING.has(i.status))
+        && $("drawer").dataset.pending === "true") openDetail(state.selected);
+  } catch (e) { if (e.status !== 401) toast(e.message, true); }
+}
+function contributionBar(breakdown) {
+  const bar = el("div", { class: "bar", role: "img" });
+  if (!breakdown) return bar;
+  const parts = PARTS.map(([key, label, color]) => {
+    const pts = breakdown.contributions[key] || 0;
+    return { label, pts, color };
+  });
+  bar.setAttribute("aria-label", parts.map((p) => p.label + " " + p.pts.toFixed(1)).join(", "));
+  for (const p of parts) if (p.pts > 0) bar.append(el("span", { style: "width:" + p.pts + "%;background:var(" + p.color + ")",
+    title: p.label + ": " + p.pts.toFixed(1) + " points" }));
+  return bar;
+}
+function statusCell(status) {
+  return el("span", { class: "status " + (STATUS_CLASS[status] || "") }, STATUS_TEXT[status] || status);
+}
+function renderRows(total) {
+  const tbody = $("rows");
+  $("list-title").textContent = total ? "Shortlist (" + total + ")" : "Shortlist";
+  $("no-rows").classList.toggle("hidden", state.items.length > 0);
+  tbody.replaceChildren(...state.items.map((item, i) => {
+    const scored = item.score !== null && item.score !== undefined;
+    const row = el("tr", { tabindex: "0", "aria-selected": state.selected === item.screening_id ? "true" : "false",
+      onclick: () => openDetail(item.screening_id),
+      onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openDetail(item.screening_id); } } },
+      el("td", { class: "rank" }, scored ? i + 1 : ""),
+      el("td", {}, el("div", { class: "cand-name" }, item.display_name || "Name not found"),
+        el("div", { class: "cand-file" }, item.original_filename)),
+      el("td", { class: "score-cell" }, el("span", { class: "score-num" }, scored ? item.score.toFixed(1) : "-"),
+        el("span", { class: "bar-wrap" }, contributionBar(item.breakdown))),
+      el("td", {}, statusCell(item.status),
+        item.flag_count ? el("div", { class: "flagdot", title: "Things worth a look in the detail view" },
+          item.flag_count + (item.flag_count === 1 ? " flag" : " flags")) : null),
+      el("td", { class: "miss" }, item.missing_skills.join(", ")));
+    return row;
+  }));
+}
+$("min-score").addEventListener("change", loadCandidates);
+$("status-filter").addEventListener("change", loadCandidates);
+
+/* ---------------- upload ---------------- */
+async function upload(files) {
+  const pdfs = [...files].filter((f) => f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf");
+  if (!pdfs.length) { toast("Only PDF resumes can be screened.", true); return; }
+  const form = new FormData();
+  pdfs.slice(0, 20).forEach((f) => form.append("files", f, f.name));
+  const results = $("upload-results");
+  results.replaceChildren(el("li", { class: "muted" }, "Uploading " + pdfs.length + (pdfs.length === 1 ? " file..." : " files...")));
+  try {
+    const data = await api("/jobs/" + state.job.id + "/resumes", { method: "POST", form });
+    results.replaceChildren(...data.results.map((r) => el("li", { class: r.error ? "err" : "" },
+      r.filename + ": " + (r.error ? r.error : r.duplicate ? "already uploaded for this job" : "queued for screening"))));
+    if (pdfs.length > 20) results.append(el("li", { class: "err" }, "Only the first 20 files were sent. Upload the rest separately."));
+    loadCandidates();
+  } catch (e) { results.replaceChildren(el("li", { class: "err" }, e.message)); }
+}
+$("file-input").addEventListener("change", (ev) => { upload(ev.target.files); ev.target.value = ""; });
+const drop = $("drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (ev) => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (ev) => upload(ev.dataTransfer.files));
+
+/* ---------------- detail drawer ---------------- */
+function closeDrawer() {
+  $("drawer").classList.remove("open");
+  $("drawer").setAttribute("aria-hidden", "true");
+  $("scrim").classList.add("hidden");
+  state.selected = null;
+  document.querySelectorAll("#rows tr").forEach((r) => r.setAttribute("aria-selected", "false"));
+}
+$("d-close").addEventListener("click", closeDrawer);
+$("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && state.selected) closeDrawer(); });
+
+function highlightQuote(quote) {
+  const clean = quote.replace(/^[\s\-\u2022*\u00B7]+/, "").trim();
+  return el("blockquote", { class: "evidence" }, "\u201C", el("mark", {}, clean), "\u201D");
+}
+function skillSection(title, items) {
+  if (!items || !items.length) return null;
+  return el("section", {}, el("h3", {}, title), el("ul", { class: "skill-list" }, items.map((s) => el("li", { class: "skill-row" },
+    el("span", { class: "badge " + s.status }, { EVIDENCED: "Shown in work", CLAIMED_ONLY: "Listed only", MISSING: "Missing" }[s.status]),
+    el("div", {}, el("div", { class: "skill-name" }, s.skill), s.evidence ? highlightQuote(s.evidence) : null)))));
+}
+function dimension(label, d) {
+  const dots = el("span", { class: "dots", "aria-label": d.rating + " out of 4" });
+  for (let i = 0; i < 4; i++) dots.append(el("b", { class: i < d.rating ? "on" : "" }));
+  return el("div", {}, el("div", { class: "dim-top" }, el("span", {}, label), dots), el("div", { class: "muted" }, d.justification));
+}
+function groupFlags(flags) {
+  // Several detector patterns usually fire on the same injected sentence: show it once per source.
+  const out = [];
+  const bySource = new Map();
+  for (const f of flags) {
+    if (f.type !== "prompt_injection_suspected") { out.push(f); continue; }
+    const g = bySource.get(f.source);
+    if (g) { g.patterns.push(f.pattern); continue; }
+    const grouped = { ...f, patterns: [f.pattern] };
+    bySource.set(f.source, grouped);
+    out.push(grouped);
+  }
+  return out;
+}
+function describeFlag(f) {
+  switch (f.type) {
+    case "prompt_injection_suspected":
+      return { text: "Text in " + (f.source === "hidden_text" ? "invisible ink" : "the resume") + " tries to instruct the screening model ("
+        + f.patterns.map((p) => p.replace(/_/g, " ")).join(", ") + "): \u201C" + f.snippet + "\u201D. It was treated as resume text only.",
+        serious: true };
+    case "hidden_text_removed": return { text: f.chars + " characters of invisible text (white or microscopic) were removed before screening.", serious: true };
+    case "unverified_evidence": return { text: "The quote given for " + f.skill + " isn't in the resume, so it was counted as "
+      + (f.downgraded_to === "MISSING" ? "missing." : "listed only.") };
+    case "evidence_from_skills_list": return { text: f.skill + " only appears in the skills list, never in a project or job." };
+    case "llm_omitted_skill": return { text: "The model didn't assess " + f.skill + ", so it was counted as missing." };
+    case "resume_truncated": return { text: "The resume was too long; these sections were left out: " + (f.dropped_sections.join(", ") || "the end") + "." };
+    case "pdf_fallback_transcription": return { text: "This PDF is a scan with no text layer. Its text was read by Gemini, so quotes are checked against that reading." };
+    default: return { text: f.type.replace(/_/g, " ") };
+  }
+}
+async function openDetail(id) {
+  state.selected = id;
+  document.querySelectorAll("#rows tr").forEach((r, i) =>
+    r.setAttribute("aria-selected", state.items[i] && state.items[i].screening_id === id ? "true" : "false"));
+  const drawer = $("drawer");
+  let s;
+  try { s = await api("/screenings/" + id); } catch (e) { toast(e.message, true); return; }
+  if (state.selected !== id) return;
+  const item = state.items.find((i) => i.screening_id === id) || {};
+  drawer.dataset.pending = PENDING.has(s.status) ? "true" : "false";
+  $("d-name").textContent = item.display_name || "Name not found";
+  $("d-sub").replaceChildren(item.original_filename || "", " ", statusCell(s.status));
+  const body = [];
+  const scored = s.score !== null && s.score !== undefined;
+
+  if (PENDING.has(s.status)) {
+    body.push(el("p", { class: "muted" }, "This resume is being screened. The detail fills in on its own when it's done."));
+  } else if (s.status === "FAILED" || s.status === "DEAD") {
+    body.push(el("section", {}, el("h3", {}, "Screening didn't finish"), el("p", {}, s.last_error || "Unknown error"),
+      el("p", { class: "muted" }, s.status === "DEAD" ? "The model kept failing, so InternIQ stopped retrying. Try screening it again later."
+        : "Fix the cause (for example the API key or the file) and screen it again.")));
+  } else if (s.status === "NEEDS_REVIEW") {
+    body.push(el("section", {}, el("h3", {}, "Check this one by hand"),
+      el("p", {}, "The model's answer didn't match the expected format twice, so nothing it said was trusted."),
+      el("p", { class: "muted" }, s.last_error || "")));
+  }
+  if (scored) {
+    const b = s.score_breakdown;
+    body.push(el("section", {},
+      el("div", { class: "big-score" }, el("span", { class: "n" }, s.score.toFixed(1)), el("span", { class: "of" }, "out of 100")),
+      contributionBar(b),
+      el("div", { class: "legend" }, PARTS.map(([key, label, color]) => el("span", {},
+        el("i", { style: "background:var(" + color + ")" }), label,
+        el("em", {}, (b.contributions[key] || 0).toFixed(1) + " of " + Math.round(b.weights[key] * 100)))))));
+  }
+  if (s.flags && s.flags.length) {
+    body.push(el("section", {}, el("h3", {}, "Worth a look"), el("ul", { class: "flags" }, groupFlags(s.flags).map((f) => {
+      const d = describeFlag(f);
+      return el("li", { class: d.serious ? "serious" : "" }, d.text);
+    }))));
+  }
+  if (s.rubric) {
+    body.push(skillSection("Must-have skills", s.rubric.must_have));
+    body.push(skillSection("Nice-to-have skills", s.rubric.nice_to_have));
+    body.push(el("section", {}, el("h3", {}, "How the background fits"), el("div", { class: "dims" },
+      dimension("Experience", s.rubric.experience_relevance), dimension("Projects", s.rubric.project_relevance),
+      dimension("Education", s.rubric.education_fit))));
+    if (s.rubric.risks && s.rubric.risks.length) {
+      body.push(el("section", {}, el("h3", {}, "Risks"), el("ul", {}, s.rubric.risks.map((r) => el("li", {}, r)))));
+    }
+  }
+  if (s.questions && s.questions.length) {
+    body.push(el("section", {}, el("h3", {}, "Questions to ask"), el("ol", { class: "questions" }, s.questions.map((q) =>
+      el("li", {}, el("div", {}, q.question), el("div", { class: "why" }, "Checks " + q.targets + ". " + q.rationale))))));
+  }
+  if (canReview() && !PENDING.has(s.status)) {
+    const comment = el("textarea", { "aria-label": "Comment (optional)", placeholder: "Optional: what the score got right or wrong",
+      style: "min-height:4rem;border:1px solid var(--line);border-radius:var(--r-small);padding:.5rem" });
+    const send = async (agrees) => {
+      try {
+        await api("/screenings/" + id + "/feedback", { method: "POST", json: { agrees, comment: comment.value.trim() || null } });
+        toast(agrees ? "Saved: you agree with this score." : "Saved: you disagree with this score.");
+        comment.value = "";
+      } catch (e) { toast(e.message, true); }
+    };
+    body.push(el("section", { class: "feedback" }, el("h3", {}, "Do you agree with this score?"), comment,
+      el("div", { class: "drawer-actions" }, el("button", { class: "btn", type: "button", onclick: () => send(true) }, "I agree"),
+        el("button", { class: "btn quiet", type: "button", onclick: () => send(false) }, "I disagree"))));
+  }
+  if (isStaff() && !PENDING.has(s.status)) {
+    body.push(el("section", {}, el("div", { class: "drawer-actions" },
+      el("button", { class: "btn quiet", type: "button", onclick: async () => {
+        try { await api("/screenings/" + id + "/rescreen", { method: "POST" }); toast("Screening again."); closeDrawer(); loadCandidates(); }
+        catch (e) { toast(e.message, true); } } }, "Screen again"),
+      el("button", { class: "btn danger", type: "button", onclick: async () => {
+        if (!confirm("Delete this candidate? Their resume, screening results and feedback are erased and can't be recovered.")) return;
+        try { await api("/candidates/" + s.candidate_id, { method: "DELETE" }); toast("Candidate deleted."); closeDrawer(); loadCandidates(); }
+        catch (e) { toast(e.message, true); } } }, "Delete candidate"))));
+  }
+  if (s.metrics) {
+    const m = s.metrics;
+    const secs = Object.values(m.stage_ms || {}).reduce((a, b) => a + b, 0) / 1000;
+    body.push(el("section", {}, el("h3", {}, "Run details"), el("div", { class: "meta" },
+      "Model calls", (m.llm_calls || []).length + " (" + (m.llm_calls || []).map((c) => c.stage).join(", ") + ")",
+      "Tokens", (m.total_input_tokens || 0) + " in, " + (m.total_output_tokens || 0) + " out",
+      "Time", secs.toFixed(1) + " s",
+      "Quotes verified", s.verification_pass_rate === null ? "none to check" : Math.round(s.verification_pass_rate * 100) + "%",
+      "Attempts", String(s.attempts))));
+  }
+  $("d-body").replaceChildren(...body.filter(Boolean));
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  $("scrim").classList.remove("hidden");
+  $("d-close").focus();
+}
+
+/* ---------------- dialogs ---------------- */
+const splitSkills = (v) => v.split(",").map((s) => s.trim()).filter(Boolean);
+$("new-job-btn").addEventListener("click", () => { $("job-form").reset(); $("job-dialog").showModal(); });
+$("job-form").addEventListener("submit", async (ev) => {
+  if (ev.submitter && ev.submitter.value === "cancel") return;
+  ev.preventDefault();
+  const f = ev.target;
+  try {
+    const job = await api("/jobs", { method: "POST", json: { title: f.title.value.trim(), description: f.description.value.trim(),
+      must_have: splitSkills(f.must_have.value), nice_to_have: splitSkills(f.nice_to_have.value) } });
+    $("job-dialog").close();
+    toast("Job created.");
+    await loadJobs();
+    selectJob(job.id);
+  } catch (e) { toast(e.message, true); }
+});
+$("assign-btn").addEventListener("click", async () => {
+  try {
+    const managers = await api("/auth/users?role=HIRING_MANAGER");
+    if (!managers.length) { toast("No hiring managers yet. An admin can add one under Team.", true); return; }
+    $("assign-select").replaceChildren(...managers.map((u) => el("option", { value: u.id }, u.email)));
+    $("assign-dialog").showModal();
+  } catch (e) { toast(e.message, true); }
+});
+$("assign-form").addEventListener("submit", async (ev) => {
+  if (ev.submitter && ev.submitter.value === "cancel") return;
+  ev.preventDefault();
+  try {
+    await api("/jobs/" + state.job.id + "/assignments", { method: "POST", json: { user_id: $("assign-select").value } });
+    $("assign-dialog").close();
+    toast("Access given.");
+  } catch (e) { toast(e.message, true); }
+});
+$("team-btn").addEventListener("click", () => { $("team-form").reset(); $("team-dialog").showModal(); });
+$("team-form").addEventListener("submit", async (ev) => {
+  if (ev.submitter && ev.submitter.value === "cancel") return;
+  ev.preventDefault();
+  const f = ev.target;
+  try {
+    await api("/auth/register", { method: "POST", json: { email: f.email.value.trim(), password: f.password.value, role: f.role.value } });
+    $("team-dialog").close();
+    toast("Teammate added.");
+  } catch (e) { toast(e.message, true); }
+});
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  if (auth.access) {
+    auth.claims = decodeClaims(auth.access);
+    try { await startApp(); return; } catch { /* fall through to login */ }
+  }
+  showLogin();
+})();
+</script>
+</body>
+</html>

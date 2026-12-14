@@ -1,0 +1,30 @@
+[project]
+name = "interniq"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["vulture_whitelist.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "C4", "PT"]
+ignore = ["B008", "S101", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311"]
+"scripts/**" = ["S311"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+markers = ["live: calls the real Gemini API (needs GEMINI_API_KEY); skipped by default"]
+addopts = "-m 'not live'"
+
+[tool.vulture]
+paths = ["app", "auth", "core", "db", "llm", "screening", "worker", "scripts", "tests", "vulture_whitelist.py"]
+exclude = ["db/migrations/"]
+ignore_names = ["cls", "migrated_db"]
